@@ -1,0 +1,891 @@
+{
+  "info": {
+    "name": "Telemetry Control Center",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8088/api/v1"
+    },
+    {
+      "key": "accessToken",
+      "value": ""
+    },
+    {
+      "key": "deviceKey",
+      "value": ""
+    },
+    {
+      "key": "deviceId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Device",
+      "item": [
+        {
+          "name": "POST /telemetry/ingest",
+          "request": {
+            "method": "POST",
+            "description": "Upload one record",
+            "url": "{{baseUrl}}/telemetry/ingest",
+            "header": [
+              {
+                "key": "X-Device-Key",
+                "value": "{{deviceKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"receiver\": {\n    \"receiver_id\": \"RX-0001\",\n    \"firmware_version\": \"sim-1.0\",\n    \"uptime_ms\": 2,\n    \"wifi_connected\": true,\n    \"wifi_rssi_dbm\": -62,\n    \"last_http_status\": 200,\n    \"failed_uploads\": 0,\n    \"queue_size\": 0,\n    \"queue_dropped\": 0,\n    \"invalid_packets\": 0,\n    \"duplicate_packets\": 0\n  },\n  \"record\": {\n    \"protocol_version\": 1,\n    \"transmitter_id\": \"TX-0001\",\n    \"boot_id\": 1585843767,\n    \"sequence\": 1,\n    \"tx_uptime_s\": 5,\n    \"tx_firmware_version\": \"sim-1.0\",\n    \"tx_interval_ms\": 5000,\n    \"tx_completed\": 0,\n    \"packet_size\": 128,\n    \"rx_uptime_ms\": 1,\n    \"rx_time\": \"2026-12-27T16:30:00.000Z\",\n    \"rssi_dbm\": -79,\n    \"snr_db\": 8.23,\n    \"bmp\": {\n      \"ok\": true,\n      \"temperature_c\": 27.01,\n      \"pressure_hpa\": 947.92,\n      \"baro_altitude_m\": 558.71,\n      \"sea_level_hpa\": 1013.25,\n      \"errors\": 0\n    },\n    \"mpu\": {\n      \"ok\": true,\n      \"calibrated\": true,\n      \"moving\": false,\n      \"accel_x\": 0.132,\n      \"accel_y\": -0.084,\n      \"accel_z\": 9.824,\n      \"gyro_x\": 0.1,\n      \"gyro_y\": 0.22,\n      \"gyro_z\": -0.29,\n      \"temperature_c\": 30.51,\n      \"roll_deg\": -0.63,\n      \"pitch_deg\": -0.54,\n      \"yaw_deg\": -0.22,\n      \"errors\": 0\n    },\n    \"gps\": {\n      \"comm_ok\": true,\n      \"fix\": true,\n      \"latitude\": 18.5204268,\n      \"longitude\": 73.8567406,\n      \"altitude_m\": 559.18,\n      \"speed_kmh\": 0.21,\n      \"course_deg\": 180,\n      \"sats_in_view\": 11,\n      \"sats_used\": 8,\n      \"fix_quality\": 1,\n      \"fix_type\": 3,\n      \"hdop\": 1.07,\n      \"utc\": \"2026-12-27T16:30:00Z\",\n      \"age_ms\": 200,\n      \"new_bytes\": 2300,\n      \"total_bytes\": 2300,\n      \"sentences_ok\": 35,\n      \"checksum_fail\": 0,\n      \"sentences_fix\": 30,\n      \"ttff_s\": 42,\n      \"fix_lost\": 0\n    }\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /telemetry/batch",
+          "request": {
+            "method": "POST",
+            "description": "Upload up to 20 records, or a heartbeat",
+            "url": "{{baseUrl}}/telemetry/batch",
+            "header": [
+              {
+                "key": "X-Device-Key",
+                "value": "{{deviceKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"receiver\": {\n    \"receiver_id\": \"RX-0001\",\n    \"firmware_version\": \"sim-1.0\",\n    \"uptime_ms\": 2,\n    \"wifi_connected\": true,\n    \"wifi_rssi_dbm\": -62,\n    \"last_http_status\": 200,\n    \"failed_uploads\": 0,\n    \"queue_size\": 0,\n    \"queue_dropped\": 0,\n    \"invalid_packets\": 0,\n    \"duplicate_packets\": 0\n  },\n  \"records\": [\n    {\n      \"protocol_version\": 1,\n      \"transmitter_id\": \"TX-0001\",\n      \"boot_id\": 1585843767,\n      \"sequence\": 1,\n      \"tx_uptime_s\": 5,\n      \"tx_firmware_version\": \"sim-1.0\",\n      \"tx_interval_ms\": 5000,\n      \"tx_completed\": 0,\n      \"packet_size\": 128,\n      \"rx_uptime_ms\": 1,\n      \"rx_time\": \"2026-12-27T16:30:00.000Z\",\n      \"rssi_dbm\": -79,\n      \"snr_db\": 8.23,\n      \"bmp\": {\n        \"ok\": true,\n        \"temperature_c\": 27.01,\n        \"pressure_hpa\": 947.92,\n        \"baro_altitude_m\": 558.71,\n        \"sea_level_hpa\": 1013.25,\n        \"errors\": 0\n      },\n      \"mpu\": {\n        \"ok\": true,\n        \"calibrated\": true,\n        \"moving\": false,\n        \"accel_x\": 0.132,\n        \"accel_y\": -0.084,\n        \"accel_z\": 9.824,\n        \"gyro_x\": 0.1,\n        \"gyro_y\": 0.22,\n        \"gyro_z\": -0.29,\n        \"temperature_c\": 30.51,\n        \"roll_deg\": -0.63,\n        \"pitch_deg\": -0.54,\n        \"yaw_deg\": -0.22,\n        \"errors\": 0\n      },\n      \"gps\": {\n        \"comm_ok\": true,\n        \"fix\": true,\n        \"latitude\": 18.5204268,\n        \"longitude\": 73.8567406,\n        \"altitude_m\": 559.18,\n        \"speed_kmh\": 0.21,\n        \"course_deg\": 180,\n        \"sats_in_view\": 11,\n        \"sats_used\": 8,\n        \"fix_quality\": 1,\n        \"fix_type\": 3,\n        \"hdop\": 1.07,\n        \"utc\": \"2026-12-27T16:30:00Z\",\n        \"age_ms\": 200,\n        \"new_bytes\": 2300,\n        \"total_bytes\": 2300,\n        \"sentences_ok\": 35,\n        \"checksum_fail\": 0,\n        \"sentences_fix\": 30,\n        \"ttff_s\": 42,\n        \"fix_lost\": 0\n      }\n    }\n  ]\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "System",
+      "item": [
+        {
+          "name": "GET /health",
+          "request": {
+            "method": "GET",
+            "description": "Server and database health",
+            "url": "{{baseUrl}}/health",
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "GET /auth/csrf",
+          "request": {
+            "method": "GET",
+            "description": "Start a browser session and get the CSRF token",
+            "url": "{{baseUrl}}/auth/csrf",
+            "header": []
+          }
+        },
+        {
+          "name": "POST /auth/login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.collectionVariables.set('accessToken', pm.response.json().data.access_token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "description": "Sign in",
+            "url": "{{baseUrl}}/auth/login",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"your-password\",\n  \"client\": \"mobile\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /auth/refresh",
+          "request": {
+            "method": "POST",
+            "description": "Rotate mobile tokens",
+            "url": "{{baseUrl}}/auth/refresh",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refresh_token\": \"…\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /auth/logout",
+          "request": {
+            "method": "POST",
+            "description": "Sign out",
+            "url": "{{baseUrl}}/auth/logout",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "GET /auth/me",
+          "request": {
+            "method": "GET",
+            "description": "Current user, preferences, app settings",
+            "url": "{{baseUrl}}/auth/me",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "PUT /auth/profile",
+          "request": {
+            "method": "PUT",
+            "description": "Update name and preferences",
+            "url": "{{baseUrl}}/auth/profile",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Name\",\n  \"preferences\": {\n    \"theme\": \"dark\",\n    \"units\": \"metric\",\n    \"refresh_seconds\": 5\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /auth/password",
+          "request": {
+            "method": "POST",
+            "description": "Change password",
+            "url": "{{baseUrl}}/auth/password",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"current_password\": \"…\",\n  \"new_password\": \"…\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /auth/forgot",
+          "request": {
+            "method": "POST",
+            "description": "Email a reset link",
+            "url": "{{baseUrl}}/auth/forgot",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /auth/reset",
+          "request": {
+            "method": "POST",
+            "description": "Set a new password with a reset token",
+            "url": "{{baseUrl}}/auth/reset",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"…\",\n  \"password\": \"…\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /auth/totp/setup",
+          "request": {
+            "method": "POST",
+            "description": "Create a 2FA secret",
+            "url": "{{baseUrl}}/auth/totp/setup",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "POST /auth/totp/enable",
+          "request": {
+            "method": "POST",
+            "description": "Turn 2FA on",
+            "url": "{{baseUrl}}/auth/totp/enable",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"123456\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /auth/totp/disable",
+          "request": {
+            "method": "POST",
+            "description": "Turn 2FA off",
+            "url": "{{baseUrl}}/auth/totp/disable",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"…\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Data",
+      "item": [
+        {
+          "name": "GET /devices",
+          "request": {
+            "method": "GET",
+            "description": "Visible devices",
+            "url": "{{baseUrl}}/devices",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "GET /devices/{id}",
+          "request": {
+            "method": "GET",
+            "description": "Device with counters",
+            "url": "{{baseUrl}}/devices/1",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "GET /devices/{id}/status",
+          "request": {
+            "method": "GET",
+            "description": "Online state, counters, last valid fix, receiver",
+            "url": "{{baseUrl}}/devices/1/status",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "GET /devices/{id}/gps/history",
+          "request": {
+            "method": "GET",
+            "description": "Route and distance",
+            "url": "{{baseUrl}}/devices/1/gps/history?range=1h",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "GET /devices/{id}/diagnostics",
+          "request": {
+            "method": "GET",
+            "description": "Link quality and restarts",
+            "url": "{{baseUrl}}/devices/1/diagnostics?range=1h",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "GET /telemetry/latest",
+          "request": {
+            "method": "GET",
+            "description": "Newest reading",
+            "url": "{{baseUrl}}/telemetry/latest?device_id={{deviceId}}",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "GET /telemetry/history",
+          "request": {
+            "method": "GET",
+            "description": "Aggregated series",
+            "url": "{{baseUrl}}/telemetry/history?device_id={{deviceId}}&range=1h",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "GET /telemetry/statistics",
+          "request": {
+            "method": "GET",
+            "description": "Min, max, average",
+            "url": "{{baseUrl}}/telemetry/statistics?device_id={{deviceId}}&range=1h",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "GET /alerts",
+          "request": {
+            "method": "GET",
+            "description": "Alerts, paginated",
+            "url": "{{baseUrl}}/alerts?status=all",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "POST /alerts/{id}/acknowledge",
+          "request": {
+            "method": "POST",
+            "description": "Acknowledge an alert",
+            "url": "{{baseUrl}}/alerts/1/acknowledge",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "GET /export/csv",
+          "request": {
+            "method": "GET",
+            "description": "CSV export",
+            "url": "{{baseUrl}}/export/csv?device_id={{deviceId}}&range=1h",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "GET /export/excel",
+          "request": {
+            "method": "GET",
+            "description": "XLSX export (up to 20000 rows)",
+            "url": "{{baseUrl}}/export/excel?device_id={{deviceId}}&range=1h",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "GET /export/pdf",
+          "request": {
+            "method": "GET",
+            "description": "PDF report (up to 2000 rows)",
+            "url": "{{baseUrl}}/export/pdf?device_id={{deviceId}}&range=1h",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "GET /admin/users",
+          "request": {
+            "method": "GET",
+            "description": "List users",
+            "url": "{{baseUrl}}/admin/users",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "POST /admin/users",
+          "request": {
+            "method": "POST",
+            "description": "Create user",
+            "url": "{{baseUrl}}/admin/users",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\",\n  \"name\": \"User\",\n  \"password\": \"at-least-10-chars\",\n  \"role\": \"user\",\n  \"device_ids\": []\n}"
+            }
+          }
+        },
+        {
+          "name": "PUT /admin/users/{id}",
+          "request": {
+            "method": "PUT",
+            "description": "Update, disable or assign devices",
+            "url": "{{baseUrl}}/admin/users/1",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"is_active\": true,\n  \"device_ids\": [\n    2\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE /admin/users/{id}",
+          "request": {
+            "method": "DELETE",
+            "description": "Delete user",
+            "url": "{{baseUrl}}/admin/users/1",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"confirm\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /admin/devices",
+          "request": {
+            "method": "GET",
+            "description": "All devices",
+            "url": "{{baseUrl}}/admin/devices",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "POST /admin/devices",
+          "request": {
+            "method": "POST",
+            "description": "Register device",
+            "url": "{{baseUrl}}/admin/devices",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"device_uid\": \"TX-0001\",\n  \"type\": \"transmitter\",\n  \"name\": \"CanSat\",\n  \"receiver_id\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "PUT /admin/devices/{id}",
+          "request": {
+            "method": "PUT",
+            "description": "Update device",
+            "url": "{{baseUrl}}/admin/devices/1",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"CanSat\",\n  \"history_interval_s\": 30,\n  \"is_active\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE /admin/devices/{id}",
+          "request": {
+            "method": "DELETE",
+            "description": "Delete device and its data",
+            "url": "{{baseUrl}}/admin/devices/1",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"confirm\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /admin/devices/{id}/keys",
+          "request": {
+            "method": "GET",
+            "description": "List key metadata",
+            "url": "{{baseUrl}}/admin/devices/1/keys",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "POST /admin/devices/{id}/keys",
+          "request": {
+            "method": "POST",
+            "description": "Create or rotate a key",
+            "url": "{{baseUrl}}/admin/devices/1/keys",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rotate\": false\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE /admin/keys/{id}",
+          "request": {
+            "method": "DELETE",
+            "description": "Revoke key",
+            "url": "{{baseUrl}}/admin/keys/1",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"confirm\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /admin/alert-rules",
+          "request": {
+            "method": "GET",
+            "description": "List rules",
+            "url": "{{baseUrl}}/admin/alert-rules",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "POST /admin/alert-rules",
+          "request": {
+            "method": "POST",
+            "description": "Create rule",
+            "url": "{{baseUrl}}/admin/alert-rules",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Launch site exit\",\n  \"type\": \"geofence_exit\",\n  \"latitude\": 18.52,\n  \"longitude\": 73.85,\n  \"radius_m\": 500\n}"
+            }
+          }
+        },
+        {
+          "name": "PUT /admin/alert-rules/{id}",
+          "request": {
+            "method": "PUT",
+            "description": "Update rule",
+            "url": "{{baseUrl}}/admin/alert-rules/1",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"threshold\": 40\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE /admin/alert-rules/{id}",
+          "request": {
+            "method": "DELETE",
+            "description": "Delete rule",
+            "url": "{{baseUrl}}/admin/alert-rules/1",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"confirm\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /admin/settings",
+          "request": {
+            "method": "GET",
+            "description": "System settings",
+            "url": "{{baseUrl}}/admin/settings",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "PUT /admin/settings",
+          "request": {
+            "method": "PUT",
+            "description": "Update settings",
+            "url": "{{baseUrl}}/admin/settings",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"app_name\": \"Telemetry Control Center\"\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /admin/stats",
+          "request": {
+            "method": "GET",
+            "description": "Database and server health",
+            "url": "{{baseUrl}}/admin/stats",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "GET /admin/audit",
+          "request": {
+            "method": "GET",
+            "description": "Audit log",
+            "url": "{{baseUrl}}/admin/audit",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "POST /admin/demo/purge",
+          "request": {
+            "method": "POST",
+            "description": "Delete simulated data",
+            "url": "{{baseUrl}}/admin/demo/purge",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"confirm\": true\n}"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

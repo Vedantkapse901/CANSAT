@@ -1,0 +1,12 @@
+backend/config/config.php
+backend/storage/
+node_modules/
+web/dist/
+deployment/build/
+**/secrets.h
+**/link_key.h
+*.log
+mobile/build/
+.claude/
+hardware_backup/
+release/

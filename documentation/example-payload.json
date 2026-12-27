@@ -1,0 +1,79 @@
+{
+  "receiver": {
+    "receiver_id": "RX-0001",
+    "firmware_version": "sim-1.0",
+    "uptime_ms": 2,
+    "wifi_connected": true,
+    "wifi_rssi_dbm": -62,
+    "last_http_status": 200,
+    "failed_uploads": 0,
+    "queue_size": 0,
+    "queue_dropped": 0,
+    "invalid_packets": 0,
+    "duplicate_packets": 0
+  },
+  "records": [
+    {
+      "protocol_version": 1,
+      "transmitter_id": "TX-0001",
+      "boot_id": 1585843767,
+      "sequence": 1,
+      "tx_uptime_s": 5,
+      "tx_firmware_version": "sim-1.0",
+      "tx_interval_ms": 5000,
+      "tx_completed": 0,
+      "packet_size": 128,
+      "rx_uptime_ms": 1,
+      "rx_time": "2026-12-27T16:30:00.000Z",
+      "rssi_dbm": -79,
+      "snr_db": 8.23,
+      "bmp": {
+        "ok": true,
+        "temperature_c": 27.01,
+        "pressure_hpa": 947.92,
+        "baro_altitude_m": 558.71,
+        "sea_level_hpa": 1013.25,
+        "errors": 0
+      },
+      "mpu": {
+        "ok": true,
+        "calibrated": true,
+        "moving": false,
+        "accel_x": 0.132,
+        "accel_y": -0.084,
+        "accel_z": 9.824,
+        "gyro_x": 0.1,
+        "gyro_y": 0.22,
+        "gyro_z": -0.29,
+        "temperature_c": 30.51,
+        "roll_deg": -0.63,
+        "pitch_deg": -0.54,
+        "yaw_deg": -0.22,
+        "errors": 0
+      },
+      "gps": {
+        "comm_ok": true,
+        "fix": true,
+        "latitude": 18.5204268,
+        "longitude": 73.8567406,
+        "altitude_m": 559.18,
+        "speed_kmh": 0.21,
+        "course_deg": 180,
+        "sats_in_view": 11,
+        "sats_used": 8,
+        "fix_quality": 1,
+        "fix_type": 3,
+        "hdop": 1.07,
+        "utc": "2026-12-27T16:30:00Z",
+        "age_ms": 200,
+        "new_bytes": 2300,
+        "total_bytes": 2300,
+        "sentences_ok": 35,
+        "checksum_fail": 0,
+        "sentences_fix": 30,
+        "ttff_s": 42,
+        "fix_lost": 0
+      }
+    }
+  ]
+}
