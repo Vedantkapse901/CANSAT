@@ -1,0 +1,2128 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Telemetry Control Center API",
+    "version": "1.0.0",
+    "description": "Error codes are listed in API_CONTRACT.md."
+  },
+  "servers": [
+    {
+      "url": "https://telemetry.example.com/api/v1"
+    }
+  ],
+  "paths": {
+    "/telemetry/ingest": {
+      "post": {
+        "tags": [
+          "Device"
+        ],
+        "summary": "Upload one record",
+        "security": [
+          {
+            "deviceKey": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "receiver": {
+                  "receiver_id": "RX-0001",
+                  "firmware_version": "sim-1.0",
+                  "uptime_ms": 2,
+                  "wifi_connected": true,
+                  "wifi_rssi_dbm": -62,
+                  "last_http_status": 200,
+                  "failed_uploads": 0,
+                  "queue_size": 0,
+                  "queue_dropped": 0,
+                  "invalid_packets": 0,
+                  "duplicate_packets": 0
+                },
+                "record": {
+                  "protocol_version": 1,
+                  "transmitter_id": "TX-0001",
+                  "boot_id": 1585843767,
+                  "sequence": 1,
+                  "tx_uptime_s": 5,
+                  "tx_firmware_version": "sim-1.0",
+                  "tx_interval_ms": 5000,
+                  "tx_completed": 0,
+                  "packet_size": 128,
+                  "rx_uptime_ms": 1,
+                  "rx_time": "2026-12-27T16:30:00.000Z",
+                  "rssi_dbm": -79,
+                  "snr_db": 8.23,
+                  "bmp": {
+                    "ok": true,
+                    "temperature_c": 27.01,
+                    "pressure_hpa": 947.92,
+                    "baro_altitude_m": 558.71,
+                    "sea_level_hpa": 1013.25,
+                    "errors": 0
+                  },
+                  "mpu": {
+                    "ok": true,
+                    "calibrated": true,
+                    "moving": false,
+                    "accel_x": 0.132,
+                    "accel_y": -0.084,
+                    "accel_z": 9.824,
+                    "gyro_x": 0.1,
+                    "gyro_y": 0.22,
+                    "gyro_z": -0.29,
+                    "temperature_c": 30.51,
+                    "roll_deg": -0.63,
+                    "pitch_deg": -0.54,
+                    "yaw_deg": -0.22,
+                    "errors": 0
+                  },
+                  "gps": {
+                    "comm_ok": true,
+                    "fix": true,
+                    "latitude": 18.5204268,
+                    "longitude": 73.8567406,
+                    "altitude_m": 559.18,
+                    "speed_kmh": 0.21,
+                    "course_deg": 180,
+                    "sats_in_view": 11,
+                    "sats_used": 8,
+                    "fix_quality": 1,
+                    "fix_type": 3,
+                    "hdop": 1.07,
+                    "utc": "2026-12-27T16:30:00Z",
+                    "age_ms": 200,
+                    "new_bytes": 2300,
+                    "total_bytes": 2300,
+                    "sentences_ok": 35,
+                    "checksum_fail": 0,
+                    "sentences_fix": 30,
+                    "ttff_s": 42,
+                    "fix_lost": 0
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success envelope {ok:true,data,meta?}"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/telemetry/batch": {
+      "post": {
+        "tags": [
+          "Device"
+        ],
+        "summary": "Upload up to 20 records, or a heartbeat",
+        "security": [
+          {
+            "deviceKey": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "receiver": {
+                  "receiver_id": "RX-0001",
+                  "firmware_version": "sim-1.0",
+                  "uptime_ms": 2,
+                  "wifi_connected": true,
+                  "wifi_rssi_dbm": -62,
+                  "last_http_status": 200,
+                  "failed_uploads": 0,
+                  "queue_size": 0,
+                  "queue_dropped": 0,
+                  "invalid_packets": 0,
+                  "duplicate_packets": 0
+                },
+                "records": [
+                  {
+                    "protocol_version": 1,
+                    "transmitter_id": "TX-0001",
+                    "boot_id": 1585843767,
+                    "sequence": 1,
+                    "tx_uptime_s": 5,
+                    "tx_firmware_version": "sim-1.0",
+                    "tx_interval_ms": 5000,
+                    "tx_completed": 0,
+                    "packet_size": 128,
+                    "rx_uptime_ms": 1,
+                    "rx_time": "2026-12-27T16:30:00.000Z",
+                    "rssi_dbm": -79,
+                    "snr_db": 8.23,
+                    "bmp": {
+                      "ok": true,
+                      "temperature_c": 27.01,
+                      "pressure_hpa": 947.92,
+                      "baro_altitude_m": 558.71,
+                      "sea_level_hpa": 1013.25,
+                      "errors": 0
+                    },
+                    "mpu": {
+                      "ok": true,
+                      "calibrated": true,
+                      "moving": false,
+                      "accel_x": 0.132,
+                      "accel_y": -0.084,
+                      "accel_z": 9.824,
+                      "gyro_x": 0.1,
+                      "gyro_y": 0.22,
+                      "gyro_z": -0.29,
+                      "temperature_c": 30.51,
+                      "roll_deg": -0.63,
+                      "pitch_deg": -0.54,
+                      "yaw_deg": -0.22,
+                      "errors": 0
+                    },
+                    "gps": {
+                      "comm_ok": true,
+                      "fix": true,
+                      "latitude": 18.5204268,
+                      "longitude": 73.8567406,
+                      "altitude_m": 559.18,
+                      "speed_kmh": 0.21,
+                      "course_deg": 180,
+                      "sats_in_view": 11,
+                      "sats_used": 8,
+                      "fix_quality": 1,
+                      "fix_type": 3,
+                      "hdop": 1.07,
+                      "utc": "2026-12-27T16:30:00Z",
+                      "age_ms": 200,
+                      "new_bytes": 2300,
+                      "total_bytes": 2300,
+                      "sentences_ok": 35,
+                      "checksum_fail": 0,
+                      "sentences_fix": 30,
+                      "ttff_s": 42,
+                      "fix_lost": 0
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success envelope {ok:true,data,meta?}"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "tags": [
+          "System"
+        ],
+        "summary": "Server and database health",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Success envelope {ok:true,data,meta?}"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/auth/csrf": {
+      "get": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "Start a browser session and get the CSRF token",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Success envelope {ok:true,data,meta?}"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "Sign in",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "email": "admin@example.com",
+                "password": "your-password",
+                "client": "mobile"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success envelope {ok:true,data,meta?}"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/auth/refresh": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "Rotate mobile tokens",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "refresh_token": "…"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success envelope {ok:true,data,meta?}"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "Sign out",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success envelope {ok:true,data,meta?}"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/auth/me": {
+      "get": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "Current user, preferences, app settings",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success envelope {ok:true,data,meta?}"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/auth/profile": {
+      "put": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "Update name and preferences",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "name": "Name",
+                "preferences": {
+                  "theme": "dark",
+                  "units": "metric",
+                  "refresh_seconds": 5
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success envelope {ok:true,data,meta?}"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/auth/password": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "Change password",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "current_password": "…",
+                "new_password": "…"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success envelope {ok:true,data,meta?}"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/auth/forgot": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "Email a reset link",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "email": "user@example.com"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success envelope {ok:true,data,meta?}"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/auth/reset": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "Set a new password with a reset token",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "token": "…",
+                "password": "…"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success envelope {ok:true,data,meta?}"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/auth/totp/setup": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "Create a 2FA secret",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success envelope {ok:true,data,meta?}"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/auth/totp/enable": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "Turn 2FA on",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "code": "123456"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success envelope {ok:true,data,meta?}"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/auth/totp/disable": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "Turn 2FA off",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "password": "…"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success envelope {ok:true,data,meta?}"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/devices": {
+      "get": {
+        "tags": [
+          "Data"
+        ],
+        "summary": "Visible devices",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success envelope {ok:true,data,meta?}"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/devices/{id}": {
+      "get": {
+        "tags": [
+          "Data"
+        ],
+        "summary": "Device with counters",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success envelope {ok:true,data,meta?}"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/devices/{id}/status": {
+      "get": {
+        "tags": [
+          "Data"
+        ],
+        "summary": "Online state, counters, last valid fix, receiver",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success envelope {ok:true,data,meta?}"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/devices/{id}/gps/history": {
+      "get": {
+        "tags": [
+          "Data"
+        ],
+        "summary": "Route and distance",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "range",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "15m",
+                "1h",
+                "24h",
+                "7d",
+                "30d"
+              ]
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success envelope {ok:true,data,meta?}"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/devices/{id}/diagnostics": {
+      "get": {
+        "tags": [
+          "Data"
+        ],
+        "summary": "Link quality and restarts",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "range",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "15m",
+                "1h",
+                "24h",
+                "7d",
+                "30d"
+              ]
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success envelope {ok:true,data,meta?}"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/telemetry/latest": {
+      "get": {
+        "tags": [
+          "Data"
+        ],
+        "summary": "Newest reading",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "device_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success envelope {ok:true,data,meta?}"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/telemetry/history": {
+      "get": {
+        "tags": [
+          "Data"
+        ],
+        "summary": "Aggregated series",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "device_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "range",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "15m",
+                "1h",
+                "24h",
+                "7d",
+                "30d"
+              ]
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "points",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success envelope {ok:true,data,meta?}"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/telemetry/statistics": {
+      "get": {
+        "tags": [
+          "Data"
+        ],
+        "summary": "Min, max, average",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "device_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "range",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "15m",
+                "1h",
+                "24h",
+                "7d",
+                "30d"
+              ]
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "points",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success envelope {ok:true,data,meta?}"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/alerts": {
+      "get": {
+        "tags": [
+          "Data"
+        ],
+        "summary": "Alerts, paginated",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "device_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success envelope {ok:true,data,meta?}"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/alerts/{id}/acknowledge": {
+      "post": {
+        "tags": [
+          "Data"
+        ],
+        "summary": "Acknowledge an alert",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success envelope {ok:true,data,meta?}"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/export/csv": {
+      "get": {
+        "tags": [
+          "Data"
+        ],
+        "summary": "CSV export",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "device_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "range",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "15m",
+                "1h",
+                "24h",
+                "7d",
+                "30d"
+              ]
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success envelope {ok:true,data,meta?}"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/export/excel": {
+      "get": {
+        "tags": [
+          "Data"
+        ],
+        "summary": "XLSX export (up to 20000 rows)",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "device_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "range",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "15m",
+                "1h",
+                "24h",
+                "7d",
+                "30d"
+              ]
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success envelope {ok:true,data,meta?}"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/export/pdf": {
+      "get": {
+        "tags": [
+          "Data"
+        ],
+        "summary": "PDF report (up to 2000 rows)",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "device_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "range",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "15m",
+                "1h",
+                "24h",
+                "7d",
+                "30d"
+              ]
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success envelope {ok:true,data,meta?}"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/admin/users": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "List users",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success envelope {ok:true,data,meta?}"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Create user",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "email": "user@example.com",
+                "name": "User",
+                "password": "at-least-10-chars",
+                "role": "user",
+                "device_ids": []
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success envelope {ok:true,data,meta?}"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/admin/users/{id}": {
+      "put": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Update, disable or assign devices",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "is_active": true,
+                "device_ids": [
+                  2
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success envelope {ok:true,data,meta?}"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Delete user",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "confirm": true
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success envelope {ok:true,data,meta?}"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/admin/devices": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "All devices",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success envelope {ok:true,data,meta?}"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Register device",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "device_uid": "TX-0001",
+                "type": "transmitter",
+                "name": "CanSat",
+                "receiver_id": 1
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success envelope {ok:true,data,meta?}"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/admin/devices/{id}": {
+      "put": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Update device",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "name": "CanSat",
+                "history_interval_s": 30,
+                "is_active": true
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success envelope {ok:true,data,meta?}"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Delete device and its data",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "confirm": true
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success envelope {ok:true,data,meta?}"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/admin/devices/{id}/keys": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "List key metadata",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success envelope {ok:true,data,meta?}"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Create or rotate a key",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "rotate": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success envelope {ok:true,data,meta?}"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/admin/keys/{id}": {
+      "delete": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Revoke key",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "confirm": true
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success envelope {ok:true,data,meta?}"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/admin/alert-rules": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "List rules",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success envelope {ok:true,data,meta?}"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Create rule",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "name": "Launch site exit",
+                "type": "geofence_exit",
+                "latitude": 18.52,
+                "longitude": 73.85,
+                "radius_m": 500
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success envelope {ok:true,data,meta?}"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/admin/alert-rules/{id}": {
+      "put": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Update rule",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "threshold": 40
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success envelope {ok:true,data,meta?}"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Delete rule",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "confirm": true
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success envelope {ok:true,data,meta?}"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/admin/settings": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "System settings",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success envelope {ok:true,data,meta?}"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Update settings",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "app_name": "Telemetry Control Center"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success envelope {ok:true,data,meta?}"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/admin/stats": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Database and server health",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success envelope {ok:true,data,meta?}"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/admin/audit": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Audit log",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success envelope {ok:true,data,meta?}"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/admin/demo/purge": {
+      "post": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Delete simulated data",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "confirm": true
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success envelope {ok:true,data,meta?}"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "deviceKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Device-Key"
+      },
+      "bearer": {
+        "type": "http",
+        "scheme": "bearer"
+      },
+      "session": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "tcc_session"
+      },
+      "csrf": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-CSRF-Token"
+      }
+    },
+    "responses": {
+      "Error": {
+        "description": "Error envelope {ok:false,error:{code,message}}"
+      }
+    }
+  }
+}
